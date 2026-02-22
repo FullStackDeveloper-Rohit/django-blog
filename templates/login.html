@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-11 col-sm-8 col-md-6 col-lg-4">
+            <div class="border border-2 border-warning p-4 mb-4 rounded">
+
+                <h3 class="text-warning text-center mb-4">Login User</h3>
+                <form method="POST">
+                    {% csrf_token %}
+                    {{ forms|crispy }}
+                    <button type="submit" class="btn btn-warning w-100">
+                        Login
+                    </button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+{% endblock content %}

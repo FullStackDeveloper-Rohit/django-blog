@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="row">
+        <!--- sidebar --->
+        <div class="col-12 col-md-3 mb-3">
+            {% include "dashboards/sidebar.html" %}
+        </div>
+
+        <div class="col-12 col-md-9">
+            <div class="row">
+                <div class="col">
+                    <!--- Header --->
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-3">
+                            <h5 class="mb-2 mb-md-0">All Blogs</h5>
+                            <a href="{% url 'add_blog' %}"
+                            class="btn btn-warning">
+                            Add Blog
+                            </a>
+                        </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead class="thead-light">
+                                <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">Title</th>
+                                <th scope="col">Category</th>
+                                <th scope="col">Author</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Featured</th>
+                                <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for blog in page_obj %}
+                                    <tr>
+                                        <td>{{page_obj.start_index|add:forloop.counter0}}</td>
+                                        <td>{{blog.title}}</td>
+                                        <td>{{blog.category}}</td>
+                                        <td>{{blog.author}}</td>
+                                        <td>{{blog.status}}</td>
+                                        <td>{{blog.is_featured}}</td>
+                                        <td>
+                                            <a href="{% url 'edit_blog' blog.id %}">
+                                                <i class="fa-solid fa-pen-to-square text-warning" style="cursor: pointer;"></i>
+                                            </a>
+                                            &nbsp;
+                                            <a href="{% url 'delete_blog' blog.id %}">
+                                                <i class="fa-solid fa-trash text-danger" style="cursor: pointer;"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!--- Pagination --->
+                    <nav aria-label="Page navigation">
+                        <ul class="pagination justify-content-center">
+                            {% if page_obj.has_previous %}
+                                <li class="page-item">
+                                    <a class="page-link text-warning border-warning"
+                                    href="?page=1">First</a>
+                                </li>
+                                <li class="page-item">
+                                    <a class="page-link text-warning border-warning"
+                                    href="?page={{ page_obj.previous_page_number }}">Previous</a>
+                                </li>
+                            {% endif %}
+
+                            <li class="page-item active">
+                                <span class="page-link bg-warning border-warning text-dark">
+                                    Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                                </span>
+                            </li>
+
+                            {% if page_obj.has_next %}
+                                <li class="page-item">
+                                    <a class="page-link text-warning border-warning"
+                                    href="?page={{ page_obj.next_page_number }}">Next</a>
+                                </li>
+                                <li class="page-item">
+                                    <a class="page-link text-warning border-warning"
+                                    href="?page={{ page_obj.paginator.num_pages }}">Last</a>
+                                </li>
+                            {% endif %}
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock content %}

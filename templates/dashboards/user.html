@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="row">
+        <!--- sidebar --->
+        <div class="col-12 col-md-3 mb-3">
+            {% include "dashboards/sidebar.html" %}
+        </div>
+
+        <div class="col-12 col-md-9">
+            <div class="row">
+                <div class="col">
+                    {% if perms.auth.view_user %}
+                        <!--- Header --->
+                        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-3">
+                            <h5 class="mb-2 mb-md-0">All Users</h5>
+                            <a href="{% url 'add_user' %}"
+                            class="btn btn-warning">
+                            Add User
+                            </a>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="thead-light">
+                                    <tr>
+                                    <th scope="col">#</th>
+                                    <th scope="col">Username</th>
+                                    <th scope="col">Full Name</th>
+                                    <th scope="col">Email</th>
+                                    <th scope="col">Active</th>
+                                    <th scope="col">Staff</th>
+                                    <th scope="col">Superuser</th>
+                                    <th scope="col">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for user in page_obj %}
+                                        <tr>
+                                            <td>{{page_obj.start_index|add:forloop.counter0}}</td>
+                                            <td>{{user.username}}</td>
+                                            <td>{{user.first_name}} {{user.last_name}}</td>
+                                            <td>{{user.email}}</td>
+                                            <td>
+                                                {% if user.is_active %} 
+                                                    <i class="fa-solid fa-check text-warning" style="cursor: pointer;"></i>
+                                                {% else %}
+                                                    <i class="fa-solid fa-times text-danger" style="cursor: pointer;"></i>
+                                                {% endif %}
+                                            </td>
+                                            <td>
+                                                {% if user.is_staff %}
+                                                    <i class="fa-solid fa-check text-warning" style="cursor: pointer;"></i>
+                                                {% else %}
+                                                    <i class="fa-solid fa-times text-danger" style="cursor: pointer;"></i>
+                                                {% endif %}
+                                            </td>
+                                            <td>
+                                                {% if user.is_superuser %}
+                                                    <i class="fa-solid fa-check text-warning" style="cursor: pointer;"></i>
+                                                {% else %}
+                                                    <i class="fa-solid fa-times text-danger" style="cursor: pointer;"></i>
+                                                {% endif %}
+                                            </td>
+                                            <td>
+                                                <a href="{% url 'edit_user' user.id %}">
+                                                    <i class="fa-solid fa-pen-to-square text-warning" style="cursor: pointer;"></i>
+                                                </a>
+                                                &nbsp;
+                                                <a href="{% url 'delete_user' user.id %}">
+                                                    <i class="fa-solid fa-trash text-danger" style="cursor: pointer;"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!--- Pagination --->
+                        <nav aria-label="Page navigation">
+                            <ul class="pagination justify-content-center">
+                                {% if page_obj.has_previous %}
+                                    <li class="page-item">
+                                        <a class="page-link text-warning border-warning"
+                                        href="?page=1">First</a>
+                                    </li>
+                                    <li class="page-item">
+                                        <a class="page-link text-warning border-warning"
+                                        href="?page={{ page_obj.previous_page_number }}">Previous</a>
+                                    </li>
+                                {% endif %}
+
+                                <li class="page-item active">
+                                    <span class="page-link bg-warning border-warning text-dark">
+                                        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                                    </span>
+                                </li>
+
+                                {% if page_obj.has_next %}
+                                    <li class="page-item">
+                                        <a class="page-link text-warning border-warning"
+                                        href="?page={{ page_obj.next_page_number }}">Next</a>
+                                    </li>
+                                    <li class="page-item">
+                                        <a class="page-link text-warning border-warning"
+                                        href="?page={{ page_obj.paginator.num_pages }}">Last</a>
+                                    </li>
+                                {% endif %}
+                            </ul>
+                        </nav>
+                    {% else %}
+                        <p>You dont have permissions to view the page.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock content %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="row">
+        <!--- sidebar --->
+        <div class="col-12 col-md-3 mb-3">
+            {% include "dashboards/sidebar.html" %}
+        </div>
+
+        <div class="col-12 col-md-9">
+            <p class="text-warning font-weight-bold">You are logged in as {{request.user|title}}</p>
+            <div class="row">
+                <div class="col-12 col-sm-6 mb-3">
+                    <div class="card border-default mb-3">
+                        <div class="card-header text-center text-uppercase font-weight-bold">
+                            All Categories
+                        </div>
+                        <div class="card-body text-dark">
+                            <div class="card-title text-center">
+                                {{category_count}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 mb-3">
+                    <div class="card border-default mb-3">
+                        <div class="card-header text-center text-uppercase font-weight-bold">
+                            All Posts
+                        </div>
+                        <div class="card-body text-dark">
+                            <div class="card-title text-center">
+                                {{blog_count}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                {% if perms.auth.view_user %}
+                    <div class="col-12 col-sm-6 mb-3">
+                        <div class="card border-default mb-3">
+                            <div class="card-header text-center text-uppercase" style="font-weight: 500;">
+                                All Users
+                            </div>
+                            <div class="card-body text-dark">
+                                <div class="card-title text-center">
+                                    {{user_count}}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endblock content %}

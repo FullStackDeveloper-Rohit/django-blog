@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block content %}
+<!--- Feature post with image --->
+{% for featured_post in featured_posts %}
+  {% if forloop.first %}
+    <div class="jumbotron p-3 p-md-5 text-white rounded bg-dark" style="background-image: url(media/{{featured_post.featured_image}});background-blend-mode: overlay;background-size:cover;">
+        <div class="col-md-8 px-0">
+          <h1 class="display-4 font-italic">{{featured_post.title}}</h1>
+          <p class="lead my-3">{{featured_post.short_description}}</p>
+          <p class="lead mb-0"><a href="{% url 'single_blog_post' featured_post.slug %}" class="text-white font-weight-bold">Continue reading...</a></p>
+        </div>
+    </div>
+  {% endif %}
+{% endfor %}
+
+<!--- Feature post without image  --->
+<h3 class="text-uppercase text-warning" style="letter-spacing: 2px;">Featured Posts</h3>
+<div class="row mb-2">
+  {% for featured_post in featured_posts %}
+    {% if not forloop.first %}
+      <div class="col-md-6">
+        <div class="card border-0" >
+          <div class="card-body">
+            <a href="{% url 'single_blog_post' featured_post.slug %}" class="text-dark"><h3>{{featured_post.title}}</h3></a>
+            <small class="mb-1 text-muted">{{featured_post.created_at | timesince}} ago | {{featured_post.author}}</small>
+            <p class="card-text">{{featured_post.short_description | truncatewords:15}}</p>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+  {% endfor %}
+</div>
+
+<h3 class="text-uppercase text-warning" style="letter-spacing: 2px;">Recent Articles</h3>
+<main role="main" class="container p-0">
+  <div class="row">
+    <!--- Recent Articles --->
+    <div class="col-md-8 blog-main">
+      {% for post in posts %}
+        <div class="card border-0" >
+          <div class="card-body">
+            <a href="{% url 'single_blog_post' post.slug %}" class="text-dark"><h3>{{post.title}}</h3></a>
+            <small class="mb-1 text-muted">{{post.created_at | timesince}} ago | {{post.author}}</small>
+            <p class="card-text">{{post.short_description | truncatewords:15}}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <aside class="col-md-4 blog-sidebar">
+      <div class="p-3 mb-3 bg-light rounded">
+        <h4 class="font-italic">{{about.about_heading}}</h4>
+        <p class="mb-0">{{about.about_description}}</p>
+      </div>
+      <div class="p-3">
+        <h4 class="font-italic">Follow Us</h4>
+        <ol class="list-unstyled">
+          {% if social_link %}
+            {% for social in social_link %}
+              <li><a href="{{social.platform_link}}">{{social.platform}}</a></li>
+            {% endfor %}
+          {% endif %}
+        </ol>
+      </div>
+    </aside>
+  </div>
+
+</main>
+{% endblock content %}

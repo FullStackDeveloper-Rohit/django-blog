@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block content %}
+    <div class="row">
+        <!--- sidebar --->
+        <div class="col-12 col-md-3 mb-3">
+            {% include "dashboards/sidebar.html" %}
+        </div>
+
+        <div class="col-12 col-md-9">
+            <h5 class="mb-3">Add User</h5>
+            {% if perms.auth.view_user %}
+                <div class="card p-3 shadow-sm">
+                    <form method="POST"
+                        action="{% url 'add_user' %}">
+                        {% csrf_token %}
+                        {{ forms|crispy }}
+
+                        <button type="submit" class="btn btn-warning mt-2">
+                            Add User
+                        </button>
+                    </form>
+                </div>
+            {% else %}
+                <p>You dont have permissions to view the page.</p>
+            {% endif %}
+        </div>
+    </div>
+{% endblock content %}
